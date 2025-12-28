@@ -1,0 +1,757 @@
+pwndbg> disass main
+Dump of assembler code for function main:
+   0x0804851b <+0>:     lea    ecx,[esp+0x4]
+                        lea ecx, [0xffffd10c+4]
+                        lea ecx, [0xffffd110]
+                     
+                        ecx: 0xffffd110
+
+
+   0x0804851f <+4>:     and    esp, 0xfffffff0
+                        and 0xffffd10c, 0xfffffff0  == 0x0000000ffffd100
+                        esp = 0x0000000ffffd100
+
+
+   0x08048522 <+7>:     push   DWORD PTR [ecx-0x4]
+                        push   [0xffffd110-0x4]
+                        push [0xffffd10c] --->0xf7d72535
+
+
+
+   0x08048525 <+10>:    push   ebp
+
+                        push  0xf7ffcca0
+
+   0x08048526 <+11>:    mov    ebp,esp
+
+                        mov ebp, 
+   0x08048528 <+13>:    push   ecx
+   0x08048529 <+14>:    sub    esp,0x414
+   0x0804852f <+20>:    mov    eax,gs:0x14
+   0x08048535 <+26>:    mov    DWORD PTR [ebp-0xc],eax
+   0x08048538 <+29>:    xor    eax,eax
+   0x0804853a <+31>:    sub    esp,0xc
+   0x0804853d <+34>:    push   0x80486a0
+   0x08048542 <+39>:    call   0x80483b0 <printf@plt>
+   0x08048547 <+44>:    add    esp,0x10
+   0x0804854a <+47>:    sub    esp,0x8
+   0x0804854d <+50>:    lea    eax,[ebp-0x40c]
+   0x08048553 <+56>:    push   eax
+   0x08048554 <+57>:    push   0x80486b1
+   0x08048559 <+62>:    call   0x8048400 <__isoc99_scanf@plt>
+   0x0804855e <+67>:    add    esp,0x10
+   0x08048561 <+70>:    sub    esp,0xc
+   0x08048564 <+73>:    lea    eax,[ebp-0x40c]
+   0x0804856a <+79>:    push   eax
+   0x0804856b <+80>:    call   0x80483e0 <strlen@plt>
+   0x08048570 <+85>:    add    esp,0x10
+   0x08048573 <+88>:    mov    DWORD PTR [ebp-0x410],eax
+   0x08048579 <+94>:    cmp    DWORD PTR [ebp-0x410],0x7
+   0x08048580 <+101>:   jne    0x80485e5 <main+202>
+   0x08048582 <+103>:   mov    DWORD PTR [ebp-0x418],0x0
+   0x0804858c <+113>:   mov    DWORD PTR [ebp-0x414],0x0
+   0x08048596 <+123>:   jmp    0x80485b9 <main+158>
+   0x08048598 <+125>:   lea    edx,[ebp-0x40c]
+   0x0804859e <+131>:   mov    eax,DWORD PTR [ebp-0x414]
+   0x080485a4 <+137>:   add    eax,edx
+   0x080485a6 <+139>:   movzx  eax,BYTE PTR [eax]
+   0x080485a9 <+142>:   movsx  eax,al
+   0x080485ac <+145>:   add    DWORD PTR [ebp-0x418],eax
+   0x080485b2 <+151>:   add    DWORD PTR [ebp-0x414],0x1
+   0x080485b9 <+158>:   mov    eax,DWORD PTR [ebp-0x414]
+   0x080485bf <+164>:   cmp    eax,DWORD PTR [ebp-0x410]
+   0x080485c5 <+170>:   jl     0x8048598 <main+125>
+   0x080485c7 <+172>:   cmp    DWORD PTR [ebp-0x418],0x2de
+   0x080485d1 <+182>:   jne    0x80485f8 <main+221>
+   0x080485d3 <+184>:   sub    esp,0xc
+   0x080485d6 <+187>:   push   0x80486b4
+   0x080485db <+192>:   call   0x80483d0 <puts@plt>
+   0x080485e0 <+197>:   add    esp,0x10
+   0x080485e3 <+200>:   jmp    0x80485f8 <main+221>
+   0x080485e5 <+202>:   sub    esp,0xc
+   0x080485e8 <+205>:   push   0x80486c6
+   0x080485ed <+210>:   call   0x80483d0 <puts@plt>
+   0x080485f2 <+215>:   add    esp,0x10
+   0x080485f5 <+218>:   nop
+   0x080485f6 <+219>:   jmp    0x80485f9 <main+222>
+   0x080485f8 <+221>:   nop
+   0x080485f9 <+222>:   mov    eax,DWORD PTR [ebp-0xc]
+   0x080485fc <+225>:   xor    eax,DWORD PTR gs:0x14
+   0x08048603 <+232>:   je     0x804860a <main+239>
+   0x08048605 <+234>:   call   0x80483c0 <__stack_chk_fail@plt>
+   0x0804860a <+239>:   mov    ecx,DWORD PTR [ebp-0x4]
+   0x0804860d <+242>:   leave
+   0x0804860e <+243>:   lea    esp,[ecx-0x4]
+   0x08048611 <+246>:   ret
+
+
+
+pwndbg> x/s 0x80486a0
+0x80486a0:	"Enter password: "
+pwndbg> x/s 0x80486b1
+0x80486b1:	"%s"
+pwndbg> x/s 0x80486b4
+0x80486b4:	"Correct password!"
+pwndbg> x/s 0x80486c6
+0x80486c6:	"Incorrect password!"
+pwndbg>
+
+Initial 
+
+────────────────────────────────────[ REGISTERS / show-flags off / show-compact-regs off ]─────────────────────────────────────
+ EAX  0xf7f802d4 (environ) —▸ 0xffffd1cc —▸ 0xffffd44e ◂— 'LC_MONETARY=en_US.UTF-8'
+ EBX  0xf7f7be0c ◂— 0x22bd2c
+ ECX  0xf4a8683c
+ EDX  0xffffd130 —▸ 0xf7f7be0c ◂— 0x22bd2c
+ EDI  0x8048620 (__libc_csu_init) ◂— push ebp
+ ESI  0
+ EBP  0xf7ffcca0 (_rtld_global_ro) ◂— 0
+ ESP  0xffffd10c —▸ 0xf7d72535 ◂— add esp, 0x10
+ EIP  0x804851b (main) ◂— lea ecx, [esp + 4]
+
+
+
+
+
+Update: 
+
+────────────────────────────────────[ REGISTERS / show-flags off / show-compact-regs off ]─────────────────────────────────────
+ EAX  0xf7f802d4 (environ) —▸ 0xffffd1cc —▸ 0xffffd44e ◂— 'LC_MONETARY=en_US.UTF-8'
+ EBX  0xf7f7be0c ◂— 0x22bd2c
+ ECX  0xffffd110
+ EDX  0xffffd130 —▸ 0xf7f7be0c ◂— 0x22bd2c
+ EDI  0x8048620 (__libc_csu_init) ◂— push ebp
+ ESI  0
+ EBP  0xf7ffcca0 (_rtld_global_ro) ◂— 0
+ ESP  0x0000000ffffd100 
+ EIP  0x804851b (main) ◂— lea ecx, [esp + 4]
+
+
+
+ ───────────────────────────────────────────────────────────[ STACK ]───────────────────────────────────────────────────────────
+pwndbg> telescope ($ebp-0x418) 300
+00:0000│-418 0xf7ffc888 ◂— 0
+01:0000│-418 0xf7ffc888 ◂— 0
+02:0004│-414 0xf7ffc88c ◂— 0
+03:0008│-410 0xf7ffc890 ◂— 0
+04:000c│-40c 0xf7ffc894 ◂— 0
+05:0010│-408 0xf7ffc898 ◂— 0
+06:0014│-404 0xf7ffc89c ◂— 0
+07:0018│-400 0xf7ffc8a0 ◂— 0
+08:001c│-3fc 0xf7ffc8a4 ◂— 0
+08:0020│-3f8 0xf7ffc8a8 ◂— 'glibc.pthread.mutex_spin_count'
+09:0024│-3f4 0xf7ffc8ac ◂— 'c.pthread.mutex_spin_count'
+0a:0028│-3f0 0xf7ffc8b0 ◂— 'hread.mutex_spin_count'
+0b:002c│-3ec 0xf7ffc8b4 ◂— 'd.mutex_spin_count'
+0c:0030│-3e8 0xf7ffc8b8 ◂— 'tex_spin_count'
+0d:0034│-3e4 0xf7ffc8bc ◂— 'spin_count'
+0e:0038│-3e0 0xf7ffc8c0 ◂— '_count'
+0f:003c│-3dc 0xf7ffc8c4 ◂— 0x746e /* 'nt' */
+10:0040│-3d8 0xf7ffc8c8 ◂— 0
+10:0040│-3d8 0xf7ffc8c8 ◂— 0
+11:0044│-3d4 0xf7ffc8cc ◂— 0
+12:0048│-3d0 0xf7ffc8d0 ◂— 0
+13:004c│-3cc 0xf7ffc8d4 ◂— 0
+14:0050│-3c8 0xf7ffc8d8 ◂— 0
+15:0054│-3c4 0xf7ffc8dc ◂— 0
+16:0058│-3c0 0xf7ffc8e0 ◂— 0x7fff
+17:005c│-3bc 0xf7ffc8e4 ◂— 0
+18:0060│-3b8 0xf7ffc8e8 ◂— 0x64 /* 'd' */
+19:0064│-3b4 0xf7ffc8ec ◂— 0
+1a:0068│-3b0 0xf7ffc8f0 ◂— 0x64 /* 'd' */
+1b:006c│-3ac 0xf7ffc8f4 ◂— 0
+1c:0070│-3a8 0xf7ffc8f8 ◂— 0
+1d:0074│-3a4 0xf7ffc8fc ◂— 0
+1e:0078│-3a0 0xf7ffc900 ◂— 0
+1f:007c│-39c 0xf7ffc904 ◂— 0
+20:0080│-398 0xf7ffc908 ◂— 0
+21:0084│-394 0xf7ffc90c ◂— 0
+22:0088│-390 0xf7ffc910 ◂— 'glibc.pthread.rseq'
+23:008c│-38c 0xf7ffc914 ◂— 'c.pthread.rseq'
+24:0090│-388 0xf7ffc918 ◂— 'hread.rseq'
+25:0094│-384 0xf7ffc91c ◂— 'd.rseq'
+26:0098│-380 0xf7ffc920 ◂— 0x7165 /* 'eq' */
+27:009c│-37c 0xf7ffc924 ◂— 0
+28:00a0│-378 0xf7ffc928 ◂— 0
+29:00a4│-374 0xf7ffc92c ◂— 0
+2a:00a8│-370 0xf7ffc930 ◂— 0
+2b:00ac│-36c 0xf7ffc934 ◂— 0
+2c:00b0│-368 0xf7ffc938 ◂— 0
+2d:00b4│-364 0xf7ffc93c ◂— 0
+2e:00b8│-360 0xf7ffc940 ◂— 0
+2f:00bc│-35c 0xf7ffc944 ◂— 0
+30:00c0│-358 0xf7ffc948 ◂— 1
+31:00c4│-354 0xf7ffc94c ◂— 0
+32:00c8│-350 0xf7ffc950 ◂— 1
+33:00cc│-34c 0xf7ffc954 ◂— 0
+34:00d0│-348 0xf7ffc958 ◂— 1
+35:00d4│-344 0xf7ffc95c ◂— 0
+36:00d8│-340 0xf7ffc960 ◂— 0
+37:00dc│-33c 0xf7ffc964 ◂— 0
+38:00e0│-338 0xf7ffc968 ◂— 0
+39:00e4│-334 0xf7ffc96c ◂— 0
+3a:00e8│-330 0xf7ffc970 ◂— 0
+3b:00ec│-32c 0xf7ffc974 ◂— 0
+3c:00f0│-328 0xf7ffc978 ◂— 'glibc.pthread.stack_cache_size'
+3d:00f4│-324 0xf7ffc97c ◂— 'c.pthread.stack_cache_size'
+3e:00f8│-320 0xf7ffc980 ◂— 'hread.stack_cache_size'
+3f:00fc│-31c 0xf7ffc984 ◂— 'd.stack_cache_size'
+40:0100│-318 0xf7ffc988 ◂— 'ack_cache_size'
+41:0104│-314 0xf7ffc98c ◂— 'cache_size'
+42:0108│-310 0xf7ffc990 ◂— 'e_size'
+43:010c│-30c 0xf7ffc994 ◂— 0x657a /* 'ze' */
+44:0110│-308 0xf7ffc998 ◂— 0
+45:0114│-304 0xf7ffc99c ◂— 0
+46:0118│-300 0xf7ffc9a0 ◂— 0
+47:011c│-2fc 0xf7ffc9a4 ◂— 2
+48:0120│-2f8 0xf7ffc9a8 ◂— 0
+49:0124│-2f4 0xf7ffc9ac ◂— 0
+4a:0128│-2f0 0xf7ffc9b0 ◂— 0xffffffff
+4b:012c│-2ec 0xf7ffc9b4 ◂— 0
+4c:0130│-2e8 0xf7ffc9b8 ◂— 0x2800000
+4d:0134│-2e4 0xf7ffc9bc ◂— 0
+4e:0138│-2e0 0xf7ffc9c0 ◂— 0x2800000
+4f:013c│-2dc 0xf7ffc9c4 ◂— 0
+50:0140│-2d8 0xf7ffc9c8 ◂— 0
+51:0144│-2d4 0xf7ffc9cc ◂— 0
+52:0148│-2d0 0xf7ffc9d0 ◂— 0
+53:014c│-2cc 0xf7ffc9d4 ◂— 0
+54:0150│-2c8 0xf7ffc9d8 ◂— 0
+55:0154│-2c4 0xf7ffc9dc ◂— 0
+56:0158│-2c0 0xf7ffc9e0 ◂— 'glibc.pthread.stack_hugetlb'
+57:015c│-2bc 0xf7ffc9e4 ◂— 'c.pthread.stack_hugetlb'
+58:0160│-2b8 0xf7ffc9e8 ◂— 'hread.stack_hugetlb'
+59:0164│-2b4 0xf7ffc9ec ◂— 'd.stack_hugetlb'
+5a:0168│-2b0 0xf7ffc9f0 ◂— 'ack_hugetlb'
+5b:016c│-2ac 0xf7ffc9f4 ◂— 'hugetlb'
+5c:0170│-2a8 0xf7ffc9f8 ◂— 0x626c74 /* 'tlb' */
+5d:0174│-2a4 0xf7ffc9fc ◂— 0
+5e:0178│-2a0 0xf7ffca00 ◂— 0
+5f:017c│-29c 0xf7ffca04 ◂— 0
+60:0180│-298 0xf7ffca08 ◂— 0
+61:0184│-294 0xf7ffca0c ◂— 0
+62:0188│-290 0xf7ffca10 ◂— 0
+63:018c│-28c 0xf7ffca14 ◂— 0
+64:0190│-288 0xf7ffca18 ◂— 1
+65:0194│-284 0xf7ffca1c ◂— 0
+66:0198│-280 0xf7ffca20 ◂— 1
+67:019c│-27c 0xf7ffca24 ◂— 0
+68:01a0│-278 0xf7ffca28 ◂— 1
+69:01a4│-274 0xf7ffca2c ◂— 0
+6a:01a8│-270 0xf7ffca30 ◂— 0
+6b:01ac│-26c 0xf7ffca34 ◂— 0
+6c:01b0│-268 0xf7ffca38 ◂— 0
+6d:01b4│-264 0xf7ffca3c ◂— 0
+6e:01b8│-260 0xf7ffca40 ◂— 0
+6f:01bc│-25c 0xf7ffca44 ◂— 0
+70:01c0│-258 0xf7ffca48 ◂— 'glibc.rtld.dynamic_sort'
+71:01c4│-254 0xf7ffca4c ◂— 'c.rtld.dynamic_sort'
+72:01c8│-250 0xf7ffca50 ◂— 'ld.dynamic_sort'
+73:01cc│-24c 0xf7ffca54 ◂— 'ynamic_sort'
+74:01d0│-248 0xf7ffca58 ◂— 'ic_sort'
+75:01d4│-244 0xf7ffca5c ◂— 0x74726f /* 'ort' */
+76:01d8│-240 0xf7ffca60 ◂— 0
+77:01dc│-23c 0xf7ffca64 ◂— 0
+78:01e0│-238 0xf7ffca68 ◂— 0
+79:01e4│-234 0xf7ffca6c ◂— 0
+7a:01e8│-230 0xf7ffca70 ◂— 0
+7b:01ec│-22c 0xf7ffca74 ◂— 0
+7c:01f0│-228 0xf7ffca78 ◂— 1
+7d:01f4│-224 0xf7ffca7c ◂— 0
+7e:01f8│-220 0xf7ffca80 ◂— 2
+7f:01fc│-21c 0xf7ffca84 ◂— 0
+80:0200│-218 0xf7ffca88 ◂— 2
+81:0204│-214 0xf7ffca8c ◂— 0
+82:0208│-210 0xf7ffca90 ◂— 2
+83:020c│-20c 0xf7ffca94 ◂— 0
+84:0210│-208 0xf7ffca98 ◂— 0
+85:0214│-204 0xf7ffca9c ◂— 0
+86:0218│-200 0xf7ffcaa0 ◂— 0
+87:021c│-1fc 0xf7ffcaa4 ◂— 0
+88:0220│-1f8 0xf7ffcaa8 ◂— 0
+89:0224│-1f4 0xf7ffcaac ◂— 0
+8a:0228│-1f0 0xf7ffcab0 ◂— 'glibc.rtld.enable_secure'
+8b:022c│-1ec 0xf7ffcab4 ◂— 'c.rtld.enable_secure'
+8c:0230│-1e8 0xf7ffcab8 ◂— 'ld.enable_secure'
+8d:0234│-1e4 0xf7ffcabc ◂— 'nable_secure'
+8e:0238│-1e0 0xf7ffcac0 ◂— 'e_secure'
+8f:023c│-1dc 0xf7ffcac4 ◂— 'cure'
+90:0240│-1d8 0xf7ffcac8 ◂— 0
+91:0244│-1d4 0xf7ffcacC ◂— 0
+92:0248│-1d0 0xf7ffcad0 ◂— 0
+93:024c│-1cc 0xf7ffcad4 ◂— 0
+94:0250│-1c8 0xf7ffcad8 ◂— 0
+95:0254│-1c4 0xf7ffcadc ◂— 0
+96:0258│-1c0 0xf7ffcae0 ◂— 0
+97:025c│-1bc 0xf7ffcae4 ◂— 0
+98:0260│-1b8 0xf7ffcae8 ◂— 1
+99:0264│-1b4 0xf7ffcaec ◂— 0
+9a:0268│-1b0 0xf7ffcaf0 ◂— 0
+9b:026c│-1ac 0xf7ffcaf4 ◂— 0
+9c:0270│-1a8 0xf7ffcaf8 ◂— 0
+9d:0274│-1a4 0xf7ffcafc ◂— 0
+9e:0278│-1a0 0xf7ffcb00 ◂— 0
+9f:027c│-19c 0xf7ffcb04 ◂— 0
+a0:0280│-198 0xf7ffcb08 ◂— 0
+a1:0284│-194 0xf7ffcb0c ◂— 0
+a2:0288│-190 0xf7ffcb10 ◂— 0
+a3:028c│-18c 0xf7ffcb14 ◂— 0
+a4:0290│-188 0xf7ffcb18 ◂— 'glibc.rtld.execstack'
+a5:0294│-184 0xf7ffcb1c ◂— 'c.rtld.execstack'
+a6:0298│-180 0xf7ffcb20 ◂— 'ld.execstack'
+a7:029c│-17c 0xf7ffcb24 ◂— 'xecstack'
+a8:02a0│-178 0xf7ffcb28 ◂— 'tack'
+a9:02a4│-174 0xf7ffcb2c ◂— 0
+aa:02a8│-170 0xf7ffcb30 ◂— 0
+ab:02ac│-16c 0xf7ffcb34 ◂— 0
+ac:02b0│-168 0xf7ffcb38 ◂— 0
+ad:02b4│-164 0xf7ffcb3c ◂— 0
+ae:02b8│-160 0xf7ffcb40 ◂— 0
+af:02bc│-15c 0xf7ffcb44 ◂— 0
+b0:02c0│-158 0xf7ffcb48 ◂— 0
+b1:02c4│-154 0xf7ffcb4c ◂— 0
+b2:02c8│-150 0xf7ffcb50 ◂— 2
+b3:02cc│-14c 0xf7ffcb54 ◂— 0
+b4:02d0│-148 0xf7ffcb58 ◂— 1
+b5:02d4│-144 0xf7ffcb5c ◂— 0
+b6:02d8│-140 0xf7ffcb60 ◂— 1
+b7:02dc│-13c 0xf7ffcb64 ◂— 0
+b8:02e0│-138 0xf7ffcb68 ◂— 0
+b9:02e4│-134 0xf7ffcb6c ◂— 0
+ba:02e8│-130 0xf7ffcb70 ◂— 0
+bb:02ec│-12c 0xf7ffcb74 ◂— 0
+bc:02f0│-128 0xf7ffcb78 ◂— 0
+bd:02f4│-124 0xf7ffcb7c ◂— 0
+be:02f8│-120 0xf7ffcb80 ◂— 'glibc.rtld.nns'
+bf:02fc│-11c 0xf7ffcb84 ◂— 'c.rtld.nns'
+c0:0300│-118 0xf7ffcb88 ◂— 'ld.nns'
+c1:0304│-114 0xf7ffcb8c ◂— 0x736e /* 'ns' */
+c2:0308│-110 0xf7ffcb90 ◂— 0
+c3:030c│-10c 0xf7ffcb94 ◂— 0
+c4:0310│-108 0xf7ffcb98 ◂— 0
+c5:0314│-104 0xf7ffcb9c ◂— 0
+c6:0318│-100 0xf7ffcba0 ◂— 0
+c7:031c│-0fc 0xf7ffcba4 ◂— 0
+c8:0320│-0f8 0xf7ffcba8 ◂— 0
+c9:0324│-0f4 0xf7ffcbac ◂— 2
+ca:0328│-0f0 0xf7ffcbb0 ◂— 1
+cb:032c│-0ec 0xf7ffcbb4 ◂— 0
+cc:0330│-0e8 0xf7ffcbb8 ◂— 0x10
+cd:0334│-0e4 0xf7ffcbbc ◂— 0
+ce:0338│-0e0 0xf7ffcbc0 ◂— 4
+cf:033c│-0dc 0xf7ffcbc4 ◂— 0
+d0:0340│-0d8 0xf7ffcbc8 ◂— 4
+d1:0344│-0d4 0xf7ffcbcc ◂— 0
+d2:0348│-0d0 0xf7ffcbd0 ◂— 0
+d3:034c│-0cc 0xf7ffcbd4 ◂— 0
+d4:0350│-0c8 0xf7ffcbd8 ◂— 0
+d5:0354│-0c4 0xf7ffcbdc ◂— 0
+d6:0358│-0c0 0xf7ffcbe0 ◂— 0
+d7:035c│-0bc 0xf7ffcbe4 ◂— 0
+d8:0360│-0b8 0xf7ffcbe8 ◂— 'glibc.rtld.optional_static_tls'
+d9:0364│-0b4 0xf7ffcbec ◂— 'c.rtld.optional_static_tls'
+da:0368│-0b0 0xf7ffcbf0 ◂— 'ld.optional_static_tls'
+db:036c│-0ac 0xf7ffcbf4 ◂— 'ptional_static_tls'
+dc:0370│-0a8 0xf7ffcbf8 ◂— 'nal_static_tls'
+dd:0374│-0a4 0xf7ffcbfc ◂— 'static_tls'
+de:0378│-0a0 0xf7ffcc00 ◂— 'ic_tls'
+df:037c│-09c 0xf7ffcc04 ◂— 0x736c /* 'ls' */
+e0:0380│-098 0xf7ffcc08 ◂— 0
+e1:0384│-094 0xf7ffcc0c ◂— 0
+e2:0388│-090 0xf7ffcc10 ◂— 0
+e3:038c│-08c 0xf7ffcc14 ◂— 2
+e4:0390│-088 0xf7ffcc18 ◂— 0
+e5:0394│-084 0xf7ffcc1c ◂— 0
+e6:0398│-080 0xf7ffcc20 ◂— 0xffffffff
+e7:039c│-07c 0xf7ffcc24 ◂— 0
+e8:03a0│-078 0xf7ffcc28 ◂— 0x200
+e9:03a4│-074 0xf7ffcc2c ◂— 0
+ea:03a8│-070 0xf7ffcc30 ◂— 0x200
+eb:03ac│-06c 0xf7ffcc34 ◂— 0
+ec:03b0│-068 0xf7ffcc38 ◂— 0
+ed:03b4│-064 0xf7ffcc3c ◂— 0
+ee:03b8│-060 0xf7ffcc40 ◂— 0
+ef:03bc│-05c 0xf7ffcc44 ◂— 0
+f0:03c0│-058 0xf7ffcc48 ◂— 0
+f1:03c4│-054 0xf7ffcc4c ◂— 0
+f2:03c8│-050 0xf7ffcc50 (__rseq_size) ◂— 0x1c
+f3:03cc│-04c 0xf7ffcc54 (__rseq_offset) ◂— 0xffffff80
+f4:03d0│-048 0xf7ffcc58 ◂— 0
+f5:03d4│-044 0xf7ffcc5c —▸ 0xf7df69a0 (realloc) ◂— endbr32
+f6:03d8│-040 0xf7ffcc60 —▸ 0xf7df6030 (malloc) ◂— endbr32
+f7:03dc│-03c 0xf7ffcc64 —▸ 0xf7df6570 (free) ◂— endbr32
+f8:03e0│-038 0xf7ffcc68 —▸ 0xf7df6f70 (calloc) ◂— endbr32
+f9:03e4│-034 0xf7ffcc6c —▸ 0xf7de8db0 (pthread_mutex_unlock) ◂— endbr32
+fa:03e8│-030 0xf7ffcc70 —▸ 0xf7de7330 (pthread_mutex_lock) ◂— endbr32
+fb:03ec│-02c 0xf7ffcc74 ◂— 0
+fc:03f0│-028 0xf7ffcc78 (__libc_stack_end) —▸ 0xffffd1c0 ◂— 1
+fd:03f4│-024 0xf7ffcc7c (__libc_enable_secure) ◂— 0
+fe:03f8│-020 0xf7ffcc80 ◂— 0xd1b6d6f2
+ff:03fc│-01c 0xf7ffcc84 ◂— 0x137e
+100:0400│-018 0xf7ffcc88 ◂— 0x69f5e4
+101:0404│-014 0xf7ffcc8c ◂— 0
+102:0408│-010 0xf7ffcc90 ◂— 0x39769df4
+103:040c│-00c 0xf7ffcc94 (_dl_argv) —▸ 0xffffd1c4 —▸ 0xffffd40a 
+104:0410│-008 0xf7ffcc98 ◂— 1
+105:0414│-004 0xf7ffcc9c ◂— 0
+106:0418│ ebp 0xf7ffcca0 (_rtld_global_ro) ◂— 0
+107:041c│+004 0xf7ffcca4 (_rtld_global_ro+4) —▸ 0xf7fee54d ◂— 'i686'
+108:0420│+008 0xf7ffcca8 (_rtld_global_ro+8) ◂— 4
+109:0424│+00c 0xf7ffccac (_rtld_global_ro+12) ◂— 0x1000
+10a:0428│+010 0xf7ffccb0 (_rtld_global_ro+16) ◂— 0x7f0
+10b:042c│+014 0xf7ffccb4 (_rtld_global_ro+20) ◂— 0
+10c:0430│+018 0xf7ffccb8 (_rtld_global_ro+24) —▸ 0xf7fbb670 —▸ 0xf7ffda70 ◂— 0
+10d:0434│+01c 0xf7ffccbc (_rtld_global_ro+28) ◂— 3
+10e:0438│+020 0xf7ffccc0 (_rtld_global_ro+32) ◂— 0x64 /* 'd' */
+10f:043c│+024 0xf7ffccc4 (_rtld_global_ro+36) ◂— 0
+110:0440│+028 0xf7ffccc8 (_rtld_global_ro+40) ◂— 2
+111:0444│+02c 0xf7ffcccc (_rtld_global_ro+44) ◂— 1
+112:0448│+030 0xf7ffccd0 (_rtld_global_ro+48) ◂— 0
+113:044c│+034 0xf7ffccd4 (_rtld_global_ro+52) ◂— 0
+114:0450│+038 0xf7ffccd8 (_rtld_global_ro+56) ◂— 0x37f
+115:0454│+03c 0xf7ffccdc (_rtld_global_ro+60) ◂— 1
+116:0458│+040 0xf7ffcce0 (_rtld_global_ro+64) ◂— 0
+117:045c│+044 0xf7ffcce4 (_rtld_global_ro+68) —▸ 0xffffd324 ◂— 0x20 /* ' ' */
+118:0460│+048 0xf7ffcce8 (_rtld_global_ro+72) ◂— 1
+119:0464│+04c 0xf7ffccec (_rtld_global_ro+76) ◂— 0x16
+11a:0468│+050 0xf7ffccf0 (_rtld_global_ro+80) ◂— 6
+11b:046c│+054 0xf7ffccf4 (_rtld_global_ro+84) ◂— 0x8e
+11c:0470│+058 0xf7ffccf8 (_rtld_global_ro+88) ◂— 0xa /* '\n' */
+11d:0474│+05c 0xf7ffccfc (_rtld_global_ro+92) ◂— 0x806ea
+11e:0478│+060 0xf7ffcd00 (_rtld_global_ro+96) ◂— 0x1100800
+11f:047c│+064 0xf7ffcd04 (_rtld_global_ro+100) ◂— 0x7ffafbbf
+120:0480│+068 0xf7ffcd08 (_rtld_global_ro+104) ◂— 0xbfebfbff
+121:0484│+06c 0xf7ffcd0c (_rtld_global_ro+108) ◂— 0
+122:0488│+070 0xf7ffcd10 (_rtld_global_ro+112) ◂— 0
+123:048c│+074 0xf7ffcd14 (_rtld_global_ro+116) ◂— 0x7ed83203
+124:0490│+078 0xf7ffcd18 (_rtld_global_ro+120) ◂— 0x17888110
+125:0494│+07c 0xf7ffcd1c (_rtld_global_ro+124) ◂— 0
+126:0498│+080 0xf7ffcd20 (_rtld_global_ro+128) ◂— 0x29c67af
+127:049c│+084 0xf7ffcd24 (_rtld_global_ro+132) ◂— 0
+128:04a0│+088 0xf7ffcd28 (_rtld_global_ro+136) ◂— 0xbc002e00
+129:04a4│+08c 0xf7ffcd2c (_rtld_global_ro+140) ◂— 0
+12a:04a8│+090 0xf7ffcd30 (_rtld_global_ro+144) ◂— 0x8c0329
+12b:04ac│+094 0xf7ffcd34 (_rtld_global_ro+148) ◂— 0
+
+
+
+
+
+pwndbg> telescope ($esp-0x500) 300
+00:0000│-504 0xffffcbf4 —▸ 0xf7ffd7a0 —▸ 0xf7fc6000 ◂— 0x464c457f
+01:0004│-500 0xffffcbf8 —▸ 0xffffcc4c ◂— 0x6e8
+02:0008│-4fc 0xffffcbfc —▸ 0xffffcc48 —▸ 0xf7d5c664 ◂— 0x115e
+03:000c│-4f8 0xffffcc00 ◂— 3
+04:0010│-4f4 0xffffcc04 —▸ 0xf7fc63b0 ◂— 0
+05:0014│-4f0 0xffffcc08 —▸ 0xf7ffcfec ◂— 0x36f34
+06:0018│-4ec 0xffffcc0c —▸ 0xf7fd0f0b ◂— add esp, 0x10
+07:001c│-4e8 0xffffcc10 —▸ 0xf7d6c100 ◂— 'GLIBC_2.0'
+08:0020│-4e4 0xffffcc14 —▸ 0xf7feeb26 ◂— 'GLIBC_2.0'
+09:0024│-4e0 0xffffcc18 ◂— 0xe3d4b8
+0a:0028│-4dc 0xffffcc1c ◂— 0
+0b:002c│-4d8 0xffffcc20 —▸ 0xffffccd0 —▸ 0xffffcd80 —▸ 0xffffcda8 ◂— 3
+0c:0030│-4d4 0xffffcc24 —▸ 0xffffcc48 —▸ 0xf7d5c664 ◂— 0x115e
+0d:0034│-4d0 0xffffcc28 —▸ 0xffffcc4c ◂— 0x6e8
+0e:0038│-4cc 0xffffcc2c —▸ 0xf7fbb380 —▸ 0xf7d50000 ◂— 0x464c457f
+0f:003c│-4c8 0xffffcc30 ◂— 0x3de00ec6
+10:0040│-4c4 0xffffcc34 —▸ 0xf7d53d88 ◂— 0x3de00ec6
+11:0044│-4c0 0xffffcc38 ◂— 0x3de00ec7
+12:0048│-4bc 0xffffcc3c —▸ 0xf7fd12dc ◂— add esp, 0x20
+13:004c│-4b8 0xffffcc40 ◂— 0
+14:0050│-4b4 0xffffcc44 ◂— 0
+15:0054│-4b0 0xffffcc48 —▸ 0xf7d5c664 ◂— 0x115e
+16:0058│-4ac 0xffffcc4c ◂— 0x6e8
+17:005c│-4a8 0xffffcc50 —▸ 0xf7d62fd4 ◂— 0x74656e00
+18:0060│-4a4 0xffffcc54 —▸ 0xf7fbb380 —▸ 0xf7d50000 ◂— 0x464c457f
+19:0064│-4a0 0xffffcc58 —▸ 0xffffccac —▸ 0xffffccf8 ◂— 0
+1a:0068│-49c 0xffffcc5c —▸ 0xf7fd0eb9 ◂— add esp, 0x10
+1b:006c│-498 0xffffcc60 —▸ 0xf7fc6890 ◂— '_r_debug'
+1c:0070│-494 0xffffcc64 —▸ 0xf7feddf5 ◂— '_r_debug'
+1d:0074│-490 0xffffcc68 —▸ 0xf7ffcfec ◂— 0x36f34
+1e:0078│-48c 0xffffcc6c —▸ 0xf7d62fd4 ◂— 0x74656e00
+1f:007c│-488 0xffffcc70 —▸ 0xf7feeb3c ◂— 'realloc'
+20:0080│-484 0xffffcc74 ◂— 0x3de00ec7
+21:0084│-480 0xffffcc78 ◂— 0x1ef0076 /* 'v' */
+22:0088│-47c 0xffffcc7c —▸ 0xf7ffd7a0 —▸ 0xf7fc6000 ◂— 0x464c457f
+23:008c│-478 0xffffcc80 ◂— 0x5475103d
+24:0090│-474 0xffffcc84 —▸ 0xf7fc6318 ◂— 0x5475103d
+25:0094│-470 0xffffcc88 ◂— 0x5475103c
+26:0098│-46c 0xffffcc8c —▸ 0xf7fd12dc ◂— add esp, 0x20
+27:009c│-468 0xffffcc90 ◂— 0
+28:00a0│-464 0xffffcc94 ◂— 0
+29:00a4│-460 0xffffcc98 —▸ 0xf7fc63e0 ◂— 0x250
+2a:00a8│-45c 0xffffcc9c ◂— 3
+2b:00ac│-458 0xffffcca0 —▸ 0xf7fc6640 ◂— 0x74725f00
+2c:00b0│-454 0xffffcca4 —▸ 0xf7ffd7a0 —▸ 0xf7fc6000 ◂— 0x464c457f
+2d:00b4│-450 0xffffcca8 —▸ 0xffffccfc ◂— 0
+2e:00b8│-44c 0xffffccac —▸ 0xffffccf8 ◂— 0
+2f:00bc│-448 0xffffccb0 ◂— 3
+30:00c0│-444 0xffffccb4 —▸ 0xf7fc63b0 ◂— 0
+31:00c4│-440 0xffffccb8 —▸ 0xf7ffcfec ◂— 0x36f34
+32:00c8│-43c 0xffffccbc —▸ 0xf7fc6640 ◂— 0x74725f00
+33:00cc│-438 0xffffccc0 —▸ 0xf7feddf5 ◂— '_r_debug'
+34:00d0│-434 0xffffccc4 ◂— 0x5475103c
+35:00d4│-430 0xffffccc8 ◂— 0x2a3a881
+36:00d8│-42c 0xffffcccc —▸ 0xf7fd1a00 ◂— and al, 0x10
+37:00dc│-428 0xffffccd0 —▸ 0xffffcd80 —▸ 0xffffcda8 ◂— 3
+38:00e0│-424 0xffffccd4 —▸ 0xffffccf8 ◂— 0
+39:00e4│-420 0xffffccd8 —▸ 0xffffccfc ◂— 0
+3a:00e8│-41c 0xffffccdc —▸ 0xf7fc630c ◂— 0x28 /* '(' */
+3b:00ec│-418 0xffffcce0 —▸ 0xf7fbb670 —▸ 0xf7ffda70 ◂— 0
+3c:00f0│-414 0xffffcce4 ◂— 0
+3d:00f4│-410 0xffffcce8 ◂— 0
+3e:00f8│-40c 0xffffccec ◂— 0
+3f:00fc│-408 0xffffccf0 —▸ 0xf7ffda70 ◂— 0
+40:0100│-404 0xffffccf4 ◂— 0x10
+41:0104│-400 0xffffccf8 ◂— 0
+42:0108│-3fc 0xffffccfc ◂— 0
+43:010c│-3f8 0xffffcd00 —▸ 0xf7ffda70 ◂— 0
+44:0110│-3f4 0xffffcd04 —▸ 0xf7fbb680 —▸ 0xf7fef138 ◂— 0x3d206900
+45:0114│-3f0 0xffffcd08 —▸ 0xffffcd30 ◂— 0
+46:0118│-3ec 0xffffcd0c —▸ 0xf7ffdc44 —▸ 0xf7ffdbdc —▸ 0xf7fbb670 —▸ 0xf7ffda70 ◂— ...
+47:011c│-3e8 0xffffcd10 ◂— 0x5475103c
+48:0120│-3e4 0xffffcd14 —▸ 0xffffcd84 ◂— 0x1000
+49:0124│-3e0 0xffffcd18 ◂— 0
+4a:0128│-3dc 0xffffcd1c —▸ 0xf7fd1a78 ◂— mov ebp, dword ptr [esp + 0x64]
+4b:012c│-3d8 0xffffcd20 ◂— 0
+4c:0130│-3d4 0xffffcd24 —▸ 0xffffcd84 ◂— 0x1000
+4d:0134│-3d0 0xffffcd28 —▸ 0xf7ffdbdc —▸ 0xf7fbb670 —▸ 0xf7ffda70 ◂— 0
+4e:0138│-3cc 0xffffcd2c ◂— 2
+4f:013c│-3c8 0xffffcd30 ◂— 0
+50:0140│-3c4 0xffffcd34 ◂— 0
+51:0144│-3c0 0xffffcd38 ◂— 0
+52:0148│-3bc 0xffffcd3c ◂— 0
+53:014c│-3b8 0xffffcd40 —▸ 0xf7ffda70 ◂— 0
+54:0150│-3b4 0xffffcd44 ◂— 0xffd000
+55:0154│-3b0 0xffffcd48 —▸ 0xffffcd88 ◂— 0x1000000
+56:0158│-3ac 0xffffcd4c ◂— 0
+57:015c│-3a8 0xffffcd50 ◂— 0xfffffcb4
+58:0160│-3a4 0xffffcd54 —▸ 0xf7ff0000 ◂— 'LOOKUP_RETURN_NEWEST)'
+59:0164│-3a0 0xffffcd58 —▸ 0xffffcd80 —▸ 0xffffcda8 ◂— 3
+5a:0168│-39c 0xffffcd5c —▸ 0xf7fd254e ◂— add esp, 0x10
+5b:016c│-398 0xffffcd60 —▸ 0xf7d6c35e ◂— 'GLIBC_PRIVATE'
+5c:0170│-394 0xffffcd64 —▸ 0xf7fedc75 ◂— 'GLIBC_PRIVATE'
+5d:0174│-390 0xffffcd68 —▸ 0xf7df6030 (malloc) ◂— endbr32
+5e:0178│-38c 0xffffcd6c —▸ 0xf7fe11f4 ◂— mov ecx, dword ptr [esp + 0x38]
+5f:017c│-388 0xffffcd70 —▸ 0xf7feeb3c ◂— 'realloc'
+60:0180│-384 0xffffcd74 —▸ 0xf7ffda70 ◂— 0
+61:0184│-380 0xffffcd78 —▸ 0xffffcda8 ◂— 3
+62:0188│-37c 0xffffcd7c —▸ 0xf7f7be0c ◂— 0x22bd2c
+63:018c│-378 0xffffcd80 —▸ 0xffffcda8 ◂— 3
+64:0190│-374 0xffffcd84 ◂— 0x1000
+65:0194│-370 0xffffcd88 ◂— 0x1000000
+66:0198│-36c 0xffffcd8c —▸ 0xf7ddfdeb ◂— mov eax, dword ptr [ebx + 0x1b18]
+67:019c│-368 0xffffcd90 ◂— 0xe
+68:01a0│-364 0xffffcd94 —▸ 0xffffcda8 ◂— 3
+69:01a4│-360 0xffffcd98 —▸ 0xf7ddfd10 ◂— endbr32
+6a:01a8│-35c 0xffffcd9c —▸ 0xf7f7be0c ◂— 0x22bd2c
+6b:01ac│-358 0xffffcda0 —▸ 0xffffcdd4 ◂— 0x1000000
+6c:01b0│-354 0xffffcda4 —▸ 0xf7e75114 (getrlimit+36) —▸ 0xfff0003d ◂— 0xfff0003d
+6d:01b4│-350 0xffffcda8 ◂— 3
+6e:01b8│-34c 0xffffcdac ◂— 0x354
+6f:01bc│-348 0xffffcdb0 —▸ 0xf7f7be0c ◂— 0x22bd2c
+70:01c0│-344 0xffffcdb4 ◂— 0x165e
+71:01c4│-340 0xffffcdb8 —▸ 0xffffd008 ◂— 3
+72:01c8│-33c 0xffffcdbc —▸ 0xf7df5fba ◂— mov eax, dword ptr [esi + 0x36c]
+73:01cc│-338 0xffffcdc0 ◂— 0x15
+74:01d0│-334 0xffffcdc4 —▸ 0xffffcddc —▸ 0xf7fdaf23 ◂— mov edx, dword ptr [esp + 0x1c]
+75:01d4│-330 0xffffcdc8 —▸ 0xf7df1870 ◂— endbr32
+76:01d8│-32c 0xffffcdcc —▸ 0xf7df5dfa ◂— cmp eax, 4
+77:01dc│-328 0xffffcdd0 ◂— 0x963cf85
+78:01e0│-324 0xffffcdd4 ◂— 0x1000000
+79:01e4│-320 0xffffcdd8 ◂— 0xffffffff
+7a:01e8│-31c 0xffffcddc —▸ 0xf7fdaf23 ◂— mov edx, dword ptr [esp + 0x1c]
+7b:01ec│-318 0xffffcde0 ◂— 0xf7f82000
+7c:01f0│-314 0xffffcde4 ◂— 0x385cb
+7d:01f4│-310 0xffffcde8 —▸ 0xf7fe129f ◂— add ebx, 0x1bd4d
+7e:01f8│-30c 0xffffcdec ◂— 0xcd8f5d00
+7f:01fc│-308 0xffffcdf0 —▸ 0xf7ffda70 ◂— 0
+80:0200│-304 0xffffcdf4 —▸ 0xf7ffcfec ◂— 0x36f34
+81:0204│-300 0xffffcdf8 —▸ 0xf7fde2b9 ◂— add edx, 0x1ed33
+82:0208│-2fc 0xffffcdfc —▸ 0xf7ffcfec ◂— 0x36f34
+83:020c│-2f8 0xffffce00 ◂— 0
+84:0210│-2f4 0xffffce04 ◂— 0
+85:0214│-2f0 0xffffce08 —▸ 0xf7fdaee9 ◂— add edx, 0x22103
+86:0218│-2ec 0xffffce0c —▸ 0xf7fe68ca ◂— lea esp, [ebp - 0xc]
+87:021c│-2e8 0xffffce10 ◂— 0
+88:0220│-2e4 0xffffce14 ◂— 0
+89:0224│-2e0 0xffffce18 ◂— 0
+8a:0228│-2dc 0xffffce1c —▸ 0xffffd40a
+8b:022c│-2d8 0xffffce20 —▸ 0xf7fbc480 ◂— 0xf7fbc480
+8c:0230│-2d4 0xffffce24 —▸ 0xf7ffd7a0 —▸ 0xf7fc6000 ◂— 0x464c457f
+8d:0234│-2d0 0xffffce28 —▸ 0xf7fbb00c —▸ 0xf7fbb380 —▸ 0xf7d50000 ◂— 0x464c457f
+8e:0238│-2cc 0xffffce2c —▸ 0xf7fef138 ◂— 0x3d206900
+8f:023c│-2c8 0xffffce30 ◂— 0xfffff000
+90:0240│-2c4 0xffffce34 —▸ 0xffffce74 ◂— 1
+91:0244│-2c0 0xffffce38 —▸ 0x8048154 ◂— das  /* '/lib/ld-linux.so.2' */
+92:0248│-2bc 0xffffce3c ◂— 0
+93:024c│-2b8 0xffffce40 ◂— 0x66f29b1c
+94:0250│-2b4 0xffffce44 ◂— 0x165e
+95:0254│-2b0 0xffffce48 ◂— 0xfffffcb4
+96:0258│-2ac 0xffffce4c ◂— 0x165e
+97:025c│-2a8 0xffffce50 ◂— 0
+98:0260│-2a4 0xffffce54 ◂— 0x165e
+99:0264│-2a0 0xffffce58 —▸ 0xf7ffda70 ◂— 0
+9a:0268│-29c 0xffffce5c —▸ 0xf7ffcfec ◂— 0x36f34
+9b:026c│-298 0xffffce60 ◂— 0
+9c:0270│-294 0xffffce64 ◂— 0
+9d:0274│-290 0xffffce68 ◂— 0
+9e:0278│-28c 0xffffce6c —▸ 0xf7fc3178 ◂— mov byte ptr [eax], al
+9f:027c│-288 0xffffce70 ◂— 0
+a0:0280│-284 0xffffce74 ◂— 1
+a1:0284│-280 0xffffce78 ◂— 0
+a2:0288│-27c 0xffffce7c ◂— 0
+a3:028c│-278 0xffffce80 ◂— 0x20 /* ' ' */
+a4:0290│-274 0xffffce84 ◂— 0
+a5:0294│-270 0xffffce88 ◂— 0
+a6:0298│-26c 0xffffce8c ◂— 0
+a7:029c│-268 0xffffce90 ◂— 0
+a8:02a0│-264 0xffffce94 ◂— 0
+a9:02a4│-260 0xffffce98 ◂— 0
+aa:02a8│-25c 0xffffce9c ◂— 0
+ab:02ac│-258 0xffffcea0 ◂— 0
+ac:02b0│-254 0xffffcea4 ◂— 0
+ad:02b4│-250 0xffffcea8 ◂— 0
+ae:02b8│-24c 0xffffceac ◂— 0
+af:02bc│-248 0xffffceb0 ◂— 0
+b0:02c0│-244 0xffffceb4 ◂— 0
+b1:02c4│-240 0xffffceb8 ◂— 0
+b2:02c8│-23c 0xffffcebc ◂— 0
+b3:02cc│-238 0xffffcec0 ◂— 0
+b4:02d0│-234 0xffffcec4 ◂— 0
+b5:02d4│-230 0xffffcec8 ◂— 0
+b6:02d8│-22c 0xffffcecc ◂— 0
+b7:02dc│-228 0xffffced0 ◂— 0
+b8:02e0│-224 0xffffced4 ◂— 0
+b9:02e4│-220 0xffffced8 ◂— 0
+ba:02e8│-21c 0xffffcedc ◂— 0x29c67af
+bb:02ec│-218 0xffffcee0 ◂— 0
+bc:02f0│-214 0xffffcee4 ◂— 7
+bd:02f4│-210 0xffffcee8 ◂— 7
+be:02f8│-20c 0xffffceec ◂— 0xc5
+bf:02fc│-208 0xffffcef0 ◂— 0
+c0:0300│-204 0xffffcef4 —▸ 0xffffcf00 ◂— 0x121
+c1:0304│-200 0xffffcef8 —▸ 0xf7ffcfec ◂— 0x36f34
+c2:0308│-1fc 0xffffcefc ◂— 0x1000000
+c3:030c│-1f8 0xffffcf00 ◂— 0x121
+c4:0310│-1f4 0xffffcf04 ◂— 0x121
+c5:0314│-1f0 0xffffcf08 ◂— 0x800
+c6:0318│-1ec 0xffffcf0c —▸ 0xffffcf4e ◂— 0xcfec0080
+c7:031c│-1e8 0xffffcf10 ◂— 0xc5
+c8:0320│-1e4 0xffffcf14 —▸ 0xffffcf4f —▸ 0xffcfec00 ◂— 0xffcfec00
+c9:0324│-1e0 0xffffcf18 ◂— 0xf0b5ff
+ca:0328│-1dc 0xffffcf1c ◂— 1
+cb:032c│-1d8 0xffffcf20 ◂— 0x100
+cc:0330│-1d4 0xffffcf24 ◂— 0
+cd:0334│-1d0 0xffffcf28 ◂— 0
+ce:0338│-1cc 0xffffcf2c ◂— 0
+cf:033c│-1c8 0xffffcf30 ◂— 0x2000
+d0:0340│-1c4 0xffffcf34 ◂— 0
+d1:0344│-1c0 0xffffcf38 ◂— 0x100
+d2:0348│-1bc 0xffffcf3c ◂— 0x100
+d3:034c│-1b8 0xffffcf40 ◂— 0
+d4:0350│-1b4 0xffffcf44 ◂— 0x100
+d5:0354│-1b0 0xffffcf48 ◂— 0x800000
+d6:0358│-1ac 0xffffcf4c ◂— 0x800000
+d7:035c│-1a8 0xffffcf50 —▸ 0xf7ffcfec ◂— 0x36f34
+d8:0360│-1a4 0xffffcf54 ◂— 0x800
+d9:0364│-1a0 0xffffcf58 —▸ 0xffffcff8 —▸ 0xf7d62fd4 ◂— 0x74656e00
+da:0368│-19c 0xffffcf5c —▸ 0xf7fdccea ◂— mov eax, dword ptr [esi - 0x2d8]
+db:036c│-198 0xffffcf60 ◂— 0
+dc:0370│-194 0xffffcf64 —▸ 0xffffcff8 —▸ 0xf7d62fd4 ◂— 0x74656e00
+dd:0374│-190 0xffffcf68 —▸ 0xf7fe1fc0 ◂— endbr32
+de:0378│-18c 0xffffcf6c —▸ 0xffffcff0 —▸ 0xf7d5d564 ◂— 0x93e /* '>\t' */
+df:037c│-188 0xffffcf70 ◂— 0
+e0:0380│-184 0xffffcf74 ◂— 0
+e1:0384│-180 0xffffcf78 —▸ 0xffffcff0 —▸ 0xf7d5d564 ◂— 0x93e /* '>\t' */
+e2:0388│-17c 0xffffcf7c ◂— 0x800
+e3:038c│-178 0xffffcf80 ◂— 0x800000
+e4:0390│-174 0xffffcf84 ◂— 0x800000
+e5:0394│-170 0xffffcf88 ◂— 0x8000
+e6:0398│-16c 0xffffcf8c ◂— 0x400000
+e7:039c│-168 0xffffcf90 ◂— 0x400000
+e8:03a0│-164 0xffffcf94 ◂— 0x100
+e9:03a4│-160 0xffffcf98 ◂— 0x100
+ea:03a8│-15c 0xffffcf9c ◂— 0
+eb:03ac│-158 0xffffcfa0 ◂— 0x800000
+ec:03b0│-154 0xffffcfa4 ◂— 0x800
+ed:03b4│-150 0xffffcfa8 ◂— 0x8000
+ee:03b8│-14c 0xffffcfac ◂— 0x40 /* '@' */
+ef:03bc│-148 0xffffcfb0 ◂— 0x8000
+f0:03c0│-144 0xffffcfb4 —▸ 0xf7fd0f0b ◂— add esp, 0x10
+f1:03c4│-140 0xffffcfb8 —▸ 0xf7d6c100 ◂— 'GLIBC_2.0'
+f2:03c8│-13c 0xffffcfbc —▸ 0x80482de ◂— inc edi /* 'GLIBC_2.0' */
+f3:03cc│-138 0xffffcfc0 ◂— 0x40 /* '@' */
+f4:03d0│-134 0xffffcfc4 ◂— 0x10
+f5:03d4│-130 0xffffcfc8 ◂— 0x40 /* '@' */
+f6:03d8│-12c 0xffffcfcc ◂— 0xffffffff
+f7:03dc│-128 0xffffcfd0 ◂— 0
+f8:03e0│-124 0xffffcfd4 —▸ 0xf7fbb380 —▸ 0xf7d50000 ◂— 0x464c457f
+f9:03e4│-120 0xffffcfd8 ◂— 0xf63d4e2f
+fa:03e8│-11c 0xffffcfdc —▸ 0xf7d54148 ◂— 0xf63d4e2f
+fb:03ec│-118 0xffffcfe0 ◂— 0xf63d4e2e
+fc:03f0│-114 0xffffcfe4 —▸ 0xf7fd12dc ◂— add esp, 0x20
+fd:03f4│-110 0xffffcfe8 ◂— 1
+fe:03f8│-10c 0xffffcfec ◂— 1
+ff:03fc│-108 0xffffcff0 —▸ 0xf7d5d564 ◂— 0x93e /* '>\t' */
+100:0400│-104 0xffffcff4 ◂— 0x7d8
+101:0404│-100 0xffffcff8 —▸ 0xf7d62fd4 ◂— 0x74656e00
+102:0408│-0fc 0xffffcffc —▸ 0xf7fbb380 —▸ 0xf7d50000 ◂— 0x464c457f
+103:040c│-0f8 0xffffd000 —▸ 0xffffd054 ◂— 0
+104:0410│-0f4 0xffffd004 —▸ 0xffffd050 ◂— 0
+105:0414│-0f0 0xffffd008 ◂— 3
+106:0418│-0ec 0xffffd00c —▸ 0xf7d557e4 ◂— 0
+107:041c│-0e8 0xffffd010 —▸ 0xf7ffcfec ◂— 0x36f34
+108:0420│-0e4 0xffffd014 —▸ 0xf7d62fd4 ◂— 0x74656e00
+109:0424│-0e0 0xffffd018 —▸ 0x80482a9 ◂— pop edi /* '__libc_start_main' */
+10a:0428│-0dc 0xffffd01c ◂— 0xf63d4e2e
+10b:042c│-0d8 0xffffd020 ◂— 0x7b1ea71
+10c:0430│-0d4 0xffffd024 ◂— 0
+10d:0434│-0d0 0xffffd028 —▸ 0xffffd0d8 ◂— 0xffffffff
+10e:0438│-0cc 0xffffd02c —▸ 0xffffd050 ◂— 0
+10f:043c│-0c8 0xffffd030 —▸ 0xffffd054 ◂— 0
+110:0440│-0c4 0xffffd034 —▸ 0xf7d521e8 ◂— 0xd3d /* '=\r' */
+111:0444│-0c0 0xffffd038 —▸ 0xf7fbb670 —▸ 0xf7ffda70 ◂— 0
+112:0448│-0bc 0xffffd03c —▸ 0x8048420 (_start) ◂— xor ebp, ebp
+113:044c│-0b8 0xffffd040 ◂— 0
+114:0450│-0b4 0xffffd044 ◂— 0
+115:0454│-0b0 0xffffd048 ◂— 0
+116:0458│-0ac 0xffffd04c —▸ 0x8048034 ◂— push es
+117:045c│-0a8 0xffffd050 ◂— 0
+118:0460│-0a4 0xffffd054 ◂— 0
+119:0464│-0a0 0xffffd058 ◂— 0x1000
+11a:0468│-09c 0xffffd05c —▸ 0xf7fc6000 ◂— 0x464c457f
+11b:046c│-098 0xffffd060 ◂— 0
+11c:0470│-094 0xffffd064 —▸ 0xf7ffdc44 —▸ 0xf7ffdbdc —▸ 0xf7fbb670 —▸ 0xf7ffda70 ◂— ...
+11d:0474│-090 0xffffd068 ◂— 0xf63d4e2e
+11e:0478│-08c 0xffffd06c —▸ 0xffffd0dc —▸ 0xf7d5d564 ◂— 0x93e /* '>\t' */
+11f:047c│-088 0xffffd070 ◂— 0
+120:0480│-084 0xffffd074 —▸ 0xf7fd1a78 ◂— mov ebp, dword ptr [esp + 0x64]
+121:0484│-080 0xffffd078 —▸ 0x804822c ◂— dec ebp /* 'M' */
+122:0488│-07c 0xffffd07c —▸ 0xffffd0dc —▸ 0xf7d5d564 ◂— 0x93e /* '>\t' */
+123:048c│-078 0xffffd080 —▸ 0xf7ffdbdc —▸ 0xf7fbb670 —▸ 0xf7ffda70 ◂— 0
+124:0490│-074 0xffffd084 ◂— 1
+125:0494│-070 0xffffd088 —▸ 0xf7fbb6a0 —▸ 0x80482de ◂— inc edi /* 'GLIBC_2.0' */
+126:0498│-06c 0xffffd08c ◂— 1
+127:049c│-068 0xffffd090 ◂— 0
+128:04a0│-064 0xffffd094 ◂— 1
+129:04a4│-060 0xffffd098 —▸ 0xf7ffda70 ◂— 0
+12a:04a8│-05c 0xffffd09c ◂— 0
+12b:04ac│-058 0xffffd0a0 ◂— 0
+pwndbg>
+
+
+
+
+
+pwndbg> telescope 0xffffd100 80
+00:0000│ esp 0xffffd100 —▸ 0xffffd40c ◂— 
+01:0004│     0xffffd104 ◂— 0
+02:0008│     0xffffd108 —▸ 0x8049fc4 (_DYNAMIC+176) ◂— 0x6ffffff0
+03:000c│     0xffffd10c —▸ 0xf7d72535 ◂— add esp, 0x10
+04:0010│ ecx 0xffffd110 ◂— 1
+05:0014│     0xffffd114 —▸ 0xffffd1c4 —▸ 0xffffd40c ◂—
+06:0018│     0xffffd118 —▸ 0xffffd1cc —▸ 0xffffd44e ◂—
+07:001c│     0xffffd11c —▸ 0xffffd130 —▸ 0xf7f7be0c ◂— 0x22bd2c
+08:0020│     0xffffd120 —▸ 0xf7f7be0c ◂— 0x22bd2c
+09:0024│     0xffffd124 ◂— 1
